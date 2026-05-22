@@ -1,0 +1,81 @@
+# Provider configuration
+# Copy this file to providers.local.yaml and fill in your API keys.
+
+providers:
+  openai:
+    enabled: true
+    type: openai_compat
+    base_url: https://api.openai.com/v1
+    api_key: ${OPENAI_API_KEY}  # Set via environment variable
+    models:
+      - gpt-4o
+      - gpt-4o-mini
+    default_model: gpt-4o
+    weight: 1.0
+    max_requests_per_minute: 60
+    timeout_seconds: 120
+
+  deepseek:
+    enabled: true
+    type: openai_compat
+    base_url: https://api.deepseek.com/v1
+    api_key: ${DEEPSEEK_API_KEY}
+    models:
+      - deepseek-coder
+      - deepseek-chat
+    default_model: deepseek-coder
+    weight: 1.0
+    max_requests_per_minute: 60
+    timeout_seconds: 120
+
+  mimo:
+    enabled: true
+    type: openai_compat
+    base_url: ${MIMO_API_URL}  # e.g., https://api.mimo.example.com/v1
+    api_key: ${MIMO_API_KEY}
+    models:
+      - mimo
+      - MiMo-7B-RL
+    default_model: MiMo-7B-RL
+    weight: 1.0
+    max_requests_per_minute: 60
+    timeout_seconds: 120
+
+  anthropic:
+    enabled: true
+    type: anthropic_compat
+    base_url: https://api.anthropic.com
+    api_key: ${ANTHROPIC_API_KEY}
+    models:
+      - claude-sonnet-4-20250514
+      - claude-3-opus-20240229
+      - claude-3-haiku-20240307
+    default_model: claude-sonnet-4-20250514
+    weight: 1.0
+    max_requests_per_minute: 60
+    timeout_seconds: 120
+
+  local:
+    enabled: false  # Enable if running local models
+    type: local
+    base_url: http://localhost:11434/v1  # Ollama default
+    api_key: not-needed
+    models:
+      - local-model
+    default_model: local-model
+    weight: 0.8  # Lower weight by default
+    timeout_seconds: 300
+
+# Budget configuration
+budget:
+  daily_limit_usd: 50.0
+  monthly_limit_usd: 500.0
+  per_request_limit_usd: 0.50
+  warn_at_percent: 80.0
+
+# Server configuration
+server:
+  host: 0.0.0.0
+  port: 8000
+  workers: 1
+  log_level: info

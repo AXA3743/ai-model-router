@@ -1,0 +1,60 @@
+# Routing rules configuration
+# Model priorities per task type. Higher priority = preferred first.
+
+routing:
+  strategy: least_latency  # round_robin, weighted, least_latency
+  max_failover_attempts: 3
+  
+  task_priorities:
+    math:
+      primary: mimo
+      fallbacks:
+        - gpt-4o
+        - claude-sonnet-4-20250514
+        - deepseek-chat
+      description: "Mathematical reasoning, proofs, equations, calculations"
+    
+    code:
+      primary: deepseek-coder
+      fallbacks:
+        - gpt-4o
+        - claude-sonnet-4-20250514
+        - gpt-4o-mini
+      description: "Code generation, debugging, refactoring, algorithms"
+    
+    creative:
+      primary: claude-sonnet-4-20250514
+      fallbacks:
+        - gpt-4o
+        - deepseek-chat
+        - gpt-4o-mini
+      description: "Stories, poems, creative writing, brainstorming"
+    
+    general:
+      primary: gpt-4o
+      fallbacks:
+        - claude-sonnet-4-20250514
+        - gpt-4o-mini
+        - deepseek-chat
+      description: "General Q&A, explanations, conversations"
+    
+    analysis:
+      primary: gpt-4o
+      fallbacks:
+        - claude-sonnet-4-20250514
+        - mimo
+        - gpt-4o-mini
+      description: "Data analysis, comparisons, evaluations"
+
+  # Scoring weights for model selection
+  scoring_weights:
+    task_match: 0.35
+    latency: 0.20
+    cost: 0.20
+    availability: 0.15
+    success_rate: 0.10
+
+  # Circuit breaker settings
+  circuit_breaker:
+    failure_threshold: 5
+    recovery_timeout_seconds: 60
